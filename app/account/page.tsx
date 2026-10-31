@@ -1,37 +1,54 @@
-import { FaApple, FaWindows, FaLinux } from "react-icons/fa6";
-import { auth, signIn } from "@/auth";
+import { redirect } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase";
-
-const RELEASE_BASE =
-  "https://github.com/chenokn/DigitalLab-Releases/releases/download/v1.0.0";
-
-const DOWNLOADS = [
-  {
-    label: "macOS",
-    icon: FaApple,
-    href: `${RELEASE_BASE}/Digital.Lab-1.0.0-arm64.dmg`,
-  },
-  {
-    label: "Windows",
-    icon: FaWindows,
-    href: `${RELEASE_BASE}/Digital.Lab.Setup.1.0.0.exe`,
-  },
-  {
-    label: "Linux",
-    icon: FaLinux,
-    href: `${RELEASE_BASE}/Digital.Lab-1.0.0.AppImage`,
-  },
-];
+import { sendMagicLink } from "@/lib/magicLink";
+import { getSessionEmail, clearSession } from "@/lib/session";
+import { getLatestRelease } from "@/lib/githubRelease";
+import DownloadButtons from "@/components/DownloadButtons";
 
 async function handleSignIn(formData: FormData) {
   "use server";
-  await signIn("nodemailer", formData, { redirectTo: "/account" });
+  const email = formData.get("email");
+  if (typeof email !== "string" || !email.trim()) {
+    redirect("/account?error=invalid-email");
+  }
+
+  const result = await sendMagicLink(email);
+  if (!result.ok) {
+    redirect(`/account?error=send-failed&message=${encodeURIComponent(result.error)}`);
+  }
+
+  redirect("/account/check-email");
 }
 
-export default async function AccountPage() {
-  const session = await auth();
+async function handleSignOut() {
+  "use server";
+  await clearSession();
+  redirect("/account");
+}
 
-  if (!session?.user?.email) {
+function errorMessage(error: string | undefined, message: string | undefined) {
+  switch (error) {
+    case "invalid-link":
+      return "That link is invalid or has expired. Request a new one below.";
+    case "invalid-email":
+      return "Enter a valid email address.";
+    case "send-failed":
+      return message || "Couldn't send the sign-in email. Please try again.";
+    default:
+      return null;
+  }
+}
+
+export default async function AccountPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; message?: string }>;
+}) {
+  const email = await getSessionEmail();
+  const { error, message } = await searchParams;
+  const errorText = errorMessage(error, message);
+
+  if (!email) {
     return (
       <div className="mx-auto max-w-md px-6 py-24">
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
@@ -41,6 +58,11 @@ export default async function AccountPage() {
           Enter the email you used to buy Digital Lab — we'll send you a
           sign-in link.
         </p>
+        {errorText && (
+          <p className="mt-3 text-sm text-red-600 dark:text-red-400">
+            {errorText}
+          </p>
+        )}
         <form action={handleSignIn} className="mt-6 flex flex-col gap-3">
           <input
             type="email"
@@ -61,11 +83,10 @@ export default async function AccountPage() {
   }
 
   const supabase = supabaseAdmin();
-  const { data: customer } = await supabase
-    .from("customers")
-    .select("id")
-    .eq("email", session.user.email)
-    .maybeSingle();
+  const [{ data: customer }, release] = await Promise.all([
+    supabase.from("customers").select("id").eq("email", email).maybeSingle(),
+    getLatestRelease(),
+  ]);
 
   const { data: licenses } = customer
     ? await supabase
@@ -76,12 +97,24 @@ export default async function AccountPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-24">
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-        My Account
-      </h1>
-      <p className="mt-2 text-slate-600 dark:text-slate-400">
-        Signed in as {session.user.email}
-      </p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+            My Account
+          </h1>
+          <p className="mt-2 text-slate-600 dark:text-slate-400">
+            Signed in as {email}
+          </p>
+        </div>
+        <form action={handleSignOut}>
+          <button
+            type="submit"
+            className="text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          >
+            Sign out
+          </button>
+        </form>
+      </div>
 
       {!licenses || licenses.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-white/[0.03]">
@@ -115,17 +148,8 @@ export default async function AccountPage() {
             <p className="text-sm font-semibold text-slate-900 dark:text-white">
               Downloads
             </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {DOWNLOADS.map(({ label, icon: Icon, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  className="flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-400 dark:border-white/15 dark:text-white dark:hover:border-white/30"
-                >
-                  <Icon size={16} />
-                  {label}
-                </a>
-              ))}
+            <div className="mt-4">
+              <DownloadButtons release={release} />
             </div>
           </div>
         </div>
