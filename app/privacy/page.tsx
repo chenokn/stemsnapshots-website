@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         Privacy Policy
       </h1>
       <p className="mt-2 text-sm text-slate-500">
-        Last updated: 31 October 2026
+        Last updated: 8 November 2026
       </p>
 
       <div className="mt-10 space-y-8 text-slate-600 dark:text-slate-400">
@@ -22,16 +22,17 @@ export default function PrivacyPage() {
           </h2>
           <p className="mt-2">
             STEMSnapshots builds offline-first educational apps: Digital Lab
-            for macOS, Windows and Linux, and three apps for children on
-            iPhone and iPad — Little Maths Dictionary, Little Scientist and
-            Little Chemist. Our apps run entirely on your device and do not
+            for macOS, Windows and Linux, and four apps for children on
+            iPhone and iPad — Little Maths Dictionary, Little Scientist,
+            Little Chemist and Little Zoologist. Our apps run entirely on your device and do not
             collect personal information.
           </p>
         </section>
 
         <section id="kids-apps" className="scroll-mt-24">
           <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-            Little Maths Dictionary, Little Scientist and Little Chemist
+            Little Maths Dictionary, Little Scientist, Little Chemist and
+            Little Zoologist
           </h2>
           <p className="mt-2">
             <span className="font-medium text-slate-700 dark:text-slate-300">
@@ -47,12 +48,12 @@ export default function PrivacyPage() {
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>the first name and avatar your child chooses</li>
-            <li>the year group or phase they pick</li>
+            <li>the year group, phase or favourite animal group they pick</li>
             <li>
               lesson progress, quiz scores, coins, badges and
               certificates
             </li>
-            <li>bookmarked words and recently viewed words</li>
+            <li>bookmarked or favourite words and animals, and recently viewed ones</li>
             <li>settings, such as read-aloud speed, music and appearance</li>
           </ul>
           <p className="mt-2">
@@ -65,7 +66,8 @@ export default function PrivacyPage() {
               Read-aloud.
             </span>{" "}
             Words and lessons are read aloud by the speech voice built into
-            your device, or by narration recorded into the app. Nothing is
+            your device, or by narration and animal calls recorded into the
+            app. Nothing is
             recorded and nothing is sent over the internet.
           </p>
           <p className="mt-2">
@@ -82,7 +84,7 @@ export default function PrivacyPage() {
             <span className="font-medium text-slate-700 dark:text-slate-300">
               Printing.
             </span>{" "}
-            Printable pages, cards and worksheets are made on your device and
+            Printable pages, cards, worksheets and colouring pages are made on your device and
             go straight to your device&rsquo;s print or share options.
           </p>
         </section>
@@ -211,8 +213,8 @@ export default function PrivacyPage() {
             Children&rsquo;s privacy
           </h2>
           <p className="mt-2">
-            Little Maths Dictionary, Little Scientist and Little Chemist are
-            made for primary school children, and Digital Lab for middle and
+            Little Maths Dictionary, Little Scientist, Little Chemist and
+            Little Zoologist are made for primary school children, and Digital Lab for middle and
             high school classrooms. Because none of our apps collects
             personal information from anyone — regardless of age — there is
             nothing for us to gather, store, or share about a child using

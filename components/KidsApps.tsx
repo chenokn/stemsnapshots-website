@@ -45,6 +45,17 @@ const APPS: {
       "A printable page for each element",
     ],
   },
+  {
+    name: "Little Zoologist",
+    icon: "/images/apps/little-zoologist.png",
+    tagline: "A first animal book: 191 animals from all over the world.",
+    points: [
+      "Real photos and friendly illustrations",
+      "Every animal name read aloud, and real animal calls",
+      "Quizzes and a world map to explore",
+      "Printable colouring pages",
+    ],
+  },
 ];
 
 export default function KidsApps() {
