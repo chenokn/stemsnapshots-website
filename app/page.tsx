@@ -14,6 +14,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 import BuyButton from "@/components/BuyButton";
 import DownloadButtons from "@/components/DownloadButtons";
 import KidsApps from "@/components/KidsApps";
+import LittleNutritionist from "@/components/LittleNutritionist";
 import { getLatestRelease } from "@/lib/githubRelease";
 
 const FEATURES: {
@@ -332,6 +333,7 @@ export default async function Home() {
       </section>
 
       <KidsApps />
+      <LittleNutritionist />
 
       {/* Feedback */}
       <section id="feedback" className="border-t border-slate-200 dark:border-white/10">

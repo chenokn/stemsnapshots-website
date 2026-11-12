@@ -22,9 +22,10 @@ export default function PrivacyPage() {
           </h2>
           <p className="mt-2">
             STEMSnapshots builds offline-first educational apps: Digital Lab
-            for macOS, Windows and Linux, and four apps for children on
+            for macOS, Windows and Linux, four apps for children on
             iPhone and iPad — Little Maths Dictionary, Little Scientist,
-            Little Chemist and Little Zoologist. Our apps run entirely on your device and do not
+            Little Chemist and Little Zoologist — and Little Nutritionist,
+            for teens and adults. Our apps run entirely on your device and do not
             collect personal information.
           </p>
         </section>
@@ -86,6 +87,53 @@ export default function PrivacyPage() {
             </span>{" "}
             Printable pages, cards, worksheets and colouring pages are made on your device and
             go straight to your device&rsquo;s print or share options.
+          </p>
+        </section>
+
+        <section id="little-nutritionist" className="scroll-mt-24">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+            Little Nutritionist
+          </h2>
+          <p className="mt-2">
+            <span className="font-medium text-slate-700 dark:text-slate-300">
+              We do not collect any information about you.
+            </span>{" "}
+            The app has no accounts, no sign-up, no ads, no analytics and no
+            tracking, and it works offline. It doesn&rsquo;t ask for access
+            to the camera, microphone, location, contacts or photos, and it
+            doesn&rsquo;t connect to Apple Health.
+          </p>
+          <p className="mt-2">
+            So that you can pick up where you left off, the app saves the
+            following only on your device:
+          </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>the first name, avatar and background you choose</li>
+            <li>foods explored, game scores, coins, badges and certificates</li>
+            <li>favourite foods and recently viewed foods</li>
+            <li>settings, such as read-aloud speed, music and appearance</li>
+          </ul>
+          <p className="mt-2">
+            The app doesn&rsquo;t ask about your weight, health or what you
+            eat. None of the above is sent to us or to anyone else. Deleting
+            the app deletes all of it, and you can clear it at any time from
+            the app&rsquo;s Settings screen.
+          </p>
+          <p className="mt-2">
+            <span className="font-medium text-slate-700 dark:text-slate-300">
+              Read-aloud and printing.
+            </span>{" "}
+            Text is read by the speech voice built into your device. Recipes,
+            organ pages and certificates are made on your device and go
+            straight to your device&rsquo;s print or share options.
+          </p>
+          <p className="mt-2">
+            <span className="font-medium text-slate-700 dark:text-slate-300">
+              Purchases.
+            </span>{" "}
+            The app is free to start, with one optional purchase that unlocks
+            everything. The purchase is handled entirely by Apple or Google;
+            we never see your name, email address or payment details.
           </p>
         </section>
 
@@ -214,8 +262,8 @@ export default function PrivacyPage() {
           </h2>
           <p className="mt-2">
             Little Maths Dictionary, Little Scientist, Little Chemist and
-            Little Zoologist are made for primary school children, and Digital Lab for middle and
-            high school classrooms. Because none of our apps collects
+            Little Zoologist are made for primary school children, Digital Lab for middle and
+            high school classrooms, and Little Nutritionist for teens and adults. Because none of our apps collects
             personal information from anyone — regardless of age — there is
             nothing for us to gather, store, or share about a child using
             them. This is consistent with the Australian Privacy Principles
