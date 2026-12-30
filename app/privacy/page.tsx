@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         Privacy Policy
       </h1>
       <p className="mt-2 text-sm text-slate-500">
-        Last updated: 8 November 2026
+        Last updated: 30 December 2026
       </p>
 
       <div className="mt-10 space-y-8 text-slate-600 dark:text-slate-400">
@@ -24,8 +24,9 @@ export default function PrivacyPage() {
             STEMSnapshots builds offline-first educational apps: Digital Lab
             for macOS, Windows and Linux, four apps for children on
             iPhone and iPad — Little Maths Dictionary, Little Scientist,
-            Little Chemist and Little Zoologist — and Little Nutritionist,
-            for teens and adults. Our apps run entirely on your device and do not
+            Little Chemist and Little Zoologist — Little Nutritionist,
+            for teens and adults, and Little Mayor, a city-building game for
+            adults. Our apps run entirely on your device and do not
             collect personal information.
           </p>
         </section>
@@ -134,6 +135,58 @@ export default function PrivacyPage() {
             The app is free to start, with one optional purchase that unlocks
             everything. The purchase is handled entirely by Apple or Google;
             we never see your name, email address or payment details.
+          </p>
+        </section>
+
+        <section id="little-mayor" className="scroll-mt-24">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
+            Little Mayor
+          </h2>
+          <p className="mt-2">
+            <span className="font-medium text-slate-700 dark:text-slate-300">
+              We do not collect any information about you.
+            </span>{" "}
+            The game has no accounts, no sign-up, no ads, no analytics and no
+            tracking. It doesn&rsquo;t ask for access to the camera,
+            microphone, location, contacts or photos.
+          </p>
+          <p className="mt-2">
+            So that you can pick up where you left off, the game saves the
+            following:
+          </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>your cities, with everything you have built and collected</li>
+            <li>your Gems, landmark stamps and progress</li>
+            <li>settings, such as language, music and sound</li>
+          </ul>
+          <p className="mt-2">
+            <span className="font-medium text-slate-700 dark:text-slate-300">
+              iCloud.
+            </span>{" "}
+            These are kept on your device and, if you use iCloud, in your own
+            iCloud storage, so your cities can follow you to your other iPhone
+            or iPad. That storage belongs to your Apple Account: we can&rsquo;t
+            see it, and nothing is sent to us or to anyone else. Deleting the
+            game removes what is on your device; what is in iCloud stays under
+            your control in your device&rsquo;s iCloud settings.
+          </p>
+          <p className="mt-2">
+            <span className="font-medium text-slate-700 dark:text-slate-300">
+              Alerts.
+            </span>{" "}
+            &ldquo;Building ready&rdquo; alerts are off until you turn them on
+            in the game&rsquo;s Settings, which asks for your permission
+            first. They are scheduled on your device: we don&rsquo;t use push
+            notifications, and no device token or other identifier is sent
+            anywhere.
+          </p>
+          <p className="mt-2">
+            <span className="font-medium text-slate-700 dark:text-slate-300">
+              Purchases.
+            </span>{" "}
+            The game is free. Gems can be earned by playing, and bought in the
+            app. Purchases are handled entirely by Apple; we never see your
+            name, email address or payment details.
           </p>
         </section>
 
@@ -263,7 +316,8 @@ export default function PrivacyPage() {
           <p className="mt-2">
             Little Maths Dictionary, Little Scientist, Little Chemist and
             Little Zoologist are made for primary school children, Digital Lab for middle and
-            high school classrooms, and Little Nutritionist for teens and adults. Because none of our apps collects
+            high school classrooms, Little Nutritionist for teens and adults,
+            and Little Mayor for adults. Because none of our apps collects
             personal information from anyone — regardless of age — there is
             nothing for us to gather, store, or share about a child using
             them. This is consistent with the Australian Privacy Principles
