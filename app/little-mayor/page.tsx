@@ -286,7 +286,7 @@ export default function LittleMayorPage() {
                   Get Little Mayor
                 </p>
                 <p className="mt-2 text-slate-600 dark:text-slate-400">
-                  Free on iPhone and iPad (iOS 26 or later). Rated 18+.
+                  Free on iPhone and iPad (iOS 16.4 or later). Rated 18+.
                   Read how the app handles your data in our{" "}
                   <Link
                     href="/privacy#little-mayor"
